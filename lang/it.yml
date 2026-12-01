@@ -1,0 +1,107 @@
+it:
+  SilverStripe\MFA\Authenticator\LoginHandler:
+    CANNOT_SKIP: 'Non puoi scavalcare la registrazione MFA'
+    INVALID_METHOD: 'Metodo non disponibile'
+    INVALID_REGISTRATION: 'Devi completare la registrazione MFA'
+    LOCKED_OUT: 'Il tuo account è temporaneamente bloccato. Provare più tardi.'
+    MFA_LOGIN_INCOMPLETE: 'Devi fornire i dettagli di accesso MFA'
+    MUST_USE_EXISTING_METHOD: 'Questo membro ha già un metodo MFA'
+    NOT_AUTHENTICATING: 'Devi essere loggato o in fase di login. Aggiornare la pagina e riprovare.'
+    SUDO_MODE_REQUIRED: 'Devi verificare nuovamente il tuo account prima di continuare. Aggiornare e riprovare.'
+  SilverStripe\MFA\BackupCode\Method:
+    NAME: 'Codici di recupero'
+  SilverStripe\MFA\BackupCode\RegisterHandler:
+    DESCRIPTION: "I codici di recupero consentono il login al tuo account nel caso in cui l'autenticazione primaria non sia disponibile. Ogni codice può essere usato solo una volta. Registra ora questi codici in un posto sicuro perché non saranno più visibili una volta chiusa questa pagina."
+    SUPPORT_LINK_DESCRIPTION: 'Maggiori informazioni sui codici di recupero.'
+  SilverStripe\MFA\BackupCode\VerifyHandler:
+    INVALID_CODE: 'Codice non valido'
+    MFAREMOVED: 'È stato usato un codice di recupero per il tuo account'
+  SilverStripe\MFA\Controller\AdminRegistrationController:
+    COULD_NOT_DELETE: "Impossibile eliminare il metodo specificato dall'utente"
+    COULD_NOT_SET_DEFAULT: "Impossibile impostare il metodo di default per l'utente"
+    CSRF_FAILURE: 'Timeout sulla richiesta, riprovare'
+    INVALID_METHOD: 'Metodo non disponibile'
+    INVALID_REGISTERED_METHOD: 'Metodo registrato non disponibile'
+    INVALID_SESSION: 'Sessione non valida. Aggiornare e riprovare.'
+  SilverStripe\MFA\Email\AccountReset:
+    ACTION: 'Clickare qui per ripristinare il tuo account'
+    DESCRIPTION: 'Ripristino account iniziato per tuo account.'
+    HI: Ciao
+  SilverStripe\MFA\Email\Notification:
+    CODESLEFT: 'Hai ancora {count} codici rimasti.'
+    HELLO: Ciao
+    NOTYOU: "Se non sei stato tu ad eseguire questa azione, contattare immediatamente l'amministratore del sistema."
+    REGISTERED: 'Hai registrato {method} con successo come livello di protezione aggiuntiva per il tuo account su {site}.'
+    REMOVED: 'Hai rimosso il metodo di autenticazione {method} dal tuo account su {site}.'
+    USEDBACKUPCODE: 'Un codice di recupero è stato usato per accedere al tuo account su {site}.'
+  SilverStripe\MFA\Extension\AccountReset\MemberExtension:
+    db_AccountResetExpired: "Reset dell'account scaduto"
+    db_AccountResetHash: "Hash per il reset dell'account"
+  SilverStripe\MFA\Extension\AccountReset\SecurityAdminExtension:
+    ACCOUNT_RESET_EMAIL_SUBJECT: 'Ripristina il tuo account'
+    BAD_REQUEST: 'Richiesta non valida'
+    EMAIL_NOT_SENT: 'Spedizione email fallita'
+    INSUFFICIENT_PERMISSIONS: "Permessi insufficienti per ripristinare l'utente"
+    INVALID_CSRF_TOKEN: 'Token CSRF non valido o mancante'
+    INVALID_MEMBER: 'Il membro richiesto nel ripristino non è stato trovato'
+  SilverStripe\MFA\Extension\AccountReset\SecurityExtension:
+    ACCOUNT_RESET_DESCRIPTION: 'La password sarà modificata e ogni metodo MFA registrato verrà rimosso.'
+    ACCOUNT_RESET_TITLE: 'Ripristino account'
+    ALREADYAUTHENTICATEDBODY: 'Non devi essere loggato per ripristinare il tuo account.'
+    ALREADYAUTHENTICATEDTITLE: 'Già autenticato'
+    INVALIDTOKENBODY: "Il token per il ripristino del tuo account può essere scaduto. Contattare l'amministratore."
+    INVALIDTOKENTITLE: 'Membro o token non valido'
+    RESETSUCCESSMESSAGE: 'Ripristino completato. Effettuare il login con la nuova password.'
+    RESETTIMEDOUT: "Timeout sul processo di ripristino dell'account. Clickare il link nella email e riprovare."
+  SilverStripe\MFA\Extension\MemberExtension:
+    MFA_PERMISSION_DESCRIPTION: 'Abilità di vedere e ripristinare i metodi MFA registrati dagli altri membri. Richiede il permesso di "Accesso alla sezione ''Sicurezza''".'
+    MFA_PERMISSION_LABEL: 'Vedi/ripristina la configurazione MFA per altri membri'
+    MFA_SETTINGS_FIELD_LABEL: 'Impostazioni autenticazione a più fattori (MFA)'
+    db_DefaultRegisteredMethodID: 'ID metodo registrato di default'
+    db_HasSkippedMFARegistration: 'Ha registrazioni MFA scavalcate'
+    has_many_RegisteredMFAMethods: 'Metodi MFA registrati'
+  SilverStripe\MFA\Extension\SiteConfigExtension:
+    MFA_GRACE_DESCRIPTION: "L'impostazione MFA sarà opzionale prima di questa data"
+    MFA_GRACE_TITLE: 'MFA sarà richiesto da (opzionale)'
+    MFA_LEARN_MORE: 'Maggiori informazioni su MFA'
+    MFA_OPTIONAL: 'MFA è opzionale per tutti'
+    MFA_REQUIRED: 'MFA è obbligatorio per tutti'
+    MULTI_FACTOR_AUTHENTICATION: 'Autenticazione a più fattori (MFA)'
+    db_MFAGracePeriodExpires: 'Proroga MFA scaduto'
+    db_MFARequired: 'MFA obbligatorio'
+  SilverStripe\MFA\Model\RegisteredMethod:
+    PLURALNAME: 'Metodi Registrati'
+    PLURALS:
+      many: '{count} Metodi Registrati'
+      one: 'Un Metodo Registrato'
+      other: '{count} Metodi Registrati'
+    SINGULARNAME: 'Metodo Registrato'
+    db_Data: Dati
+    db_MethodClassName: 'Nome classe metodo'
+    has_one_Member: Membro
+  SilverStripe\MFA\Report\EnabledMembers:
+    ANY_AT_LEAST_ONE: 'Qualsiasi (almeno uno)'
+    COLUMN_METHODS_REGISTERED: 'Metodi registrati'
+    COLUMN_METHOD_DEFAULT: 'Metodo di default'
+    COLUMN_SKIPPED_REGISTRATION: 'Registrazione scavalcata'
+    FILTER_MEMBER_DESCRIPTION: 'Ricerca parziale su nome, cognome, email'
+    NONE: Nessuno
+  SilverStripe\MFA\RequestHandler:
+    CSRF_FAILURE: 'Timeout sulla tua richiesta. Aggiornare e riprovare'
+    METHOD_ALREADY_REGISTERED: 'Questo metodo è già stato registrato per questo Membro'
+    METHOD_MISMATCH: 'Il metodo non corrisponde alla registrazione in corso'
+    METHOD_NOT_PROVIDED: 'Nessun metodo di login fornito e il Membro non ne ha uno di default'
+    METHOD_NOT_REGISTERED: 'Il membro non ha questo metodo registrato'
+    NO_REGISTRATION_IN_PROGRESS: 'Nessuna registrazione in corso'
+  SilverStripe\MFA\RequestHandler\RegistrationHandlerTrait:
+    CSRF_FAILURE: 'Timeout sulla tua richiesta. Aggiornare e riprovare'
+    METHOD_ALREADY_REGISTERED: 'Questo metodo è già stato registrato per questo Membro'
+    METHOD_MISMATCH: 'Il metodo non corrisponde alla registrazione in corso'
+    NO_REGISTRATION_IN_PROGRESS: 'Nessuna registrazione in corso'
+  SilverStripe\MFA\RequestHandler\VerificationHandlerTrait:
+    CSRF_FAILURE: 'Timeout sulla tua richiesta. Aggiornare e riprovare'
+    METHOD_NOT_PROVIDED: 'Nessun metodo di login fornito e il Membro non ne ha uno di default'
+    METHOD_NOT_REGISTERED: 'Il membro non ha questo metodo registrato'
+  SilverStripe\MFA\Service\RegisteredMethodManager:
+    MFAADDED: 'Un metodo di autenticazione a più fattori è stato aggiunto al tuo account'
+    MFAREMOVED: 'Un metodo di autenticazione a più fattori è stato rimosso dal tuo account'
