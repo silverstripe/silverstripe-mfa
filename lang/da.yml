@@ -8,5 +8,98 @@ da:
     MUST_USE_EXISTING_METHOD: 'Denne bruger har allerede en MFA metode'
     NOT_AUTHENTICATING: 'Du skal være logget ind eller være i gang med at logge ind. Opdater siden og prøv igen.'
     SUDO_MODE_REQUIRED: 'Du skal gen-bekræfte din konto før du kan fortsætte. Opdater og forsøg igen.'
+  SilverStripe\MFA\BackupCode\Method:
+    NAME: Gendannelseskoder
+  SilverStripe\MFA\BackupCode\RegisterHandler:
+    DESCRIPTION: 'Med gendannelseskoder kan du logge ind på din konto, hvis din primære godkendelsesmetode ikke er tilgængelig. Hver kode kan kun bruges én gang. Husk at opbevar koderne et sikkert sted – de kan ikke genskabes efter, at du har forladt denne side.'
+    SUPPORT_LINK_DESCRIPTION: 'Lær mere om gendannelseskoder.'
+  SilverStripe\MFA\BackupCode\VerifyHandler:
+    INVALID_CODE: 'Ugyldig kode'
+    MFAREMOVED: 'En gendannelseskode blev brugt til at tilgå din konto'
   SilverStripe\MFA\Controller\AdminRegistrationController:
-    INVALID_METHOD: 'Ingen sådan metode tilgængelig'
+    COULD_NOT_DELETE: 'Det var ikke muligt at slette den specifikke metode fra brugeren'
+    COULD_NOT_SET_DEFAULT: 'Det var ikke muligt at indstille en standardmetode for brugeren'
+    CSRF_FAILURE: 'Forespørgslen udløb, prøv venligst igen'
+    INVALID_METHOD: 'Metoden er ikke tilgængelig'
+    INVALID_REGISTERED_METHOD: 'Metoden er ikke registreret og derfor ikke tilgængelig'
+    INVALID_SESSION: 'Ugyldig session. Genopfrisk og prøv igen.'
+  SilverStripe\MFA\Email\AccountReset:
+    ACTION: 'Klik her for at nulstille din konto'
+    DESCRIPTION: 'En nulstilling af din konto er blevet sat i gang '
+    HI: Hej
+  SilverStripe\MFA\Email\Notification:
+    CODESLEFT: 'Du har {count} kode(r) tilbage.'
+    HELLO: Hej
+    NOTYOU: 'Hvis du ikke igangsatte denne handling, bør du kontakte din systemadministrator omgående.'
+    REGISTERED: 'Du har nu registreret {method} som et ekstra sikkerhedslag for din konto på {site}.'
+    REMOVED: 'Du har nu fjernet {method} for din konto på {site}.'
+    USEDBACKUPCODE: 'En gendannelseskode blev brugt til at få adgang til din konto på {site}.'
+  SilverStripe\MFA\Extension\AccountReset\MemberExtension:
+    db_AccountResetExpired: 'Fristen for nulstilling af kontoen er udløbet'
+    db_AccountResetHash: 'Hash til nulstilling af konto'
+  SilverStripe\MFA\Extension\AccountReset\SecurityAdminExtension:
+    ACCOUNT_RESET_EMAIL_SUBJECT: 'Nulstil din konto'
+    BAD_REQUEST: 'Ugyldig forespørgsel'
+    EMAIL_NOT_SENT: 'Det lykkedes ikke at sende e-mailen'
+    INSUFFICIENT_PERMISSIONS: 'Du har ikke tilstrækkelige tilladelser til at nulstille brugeren'
+    INVALID_CSRF_TOKEN: 'Ugyldig eller manglende CSRF-token'
+    INVALID_MEMBER: 'Brugeren, der skal nulstilles, blev ikke fundet'
+  SilverStripe\MFA\Extension\AccountReset\SecurityExtension:
+    ACCOUNT_RESET_DESCRIPTION: 'Din adgangskode vil blive ændret, og eventuelle registrerede MFA-metoder vil blive slettet.'
+    ACCOUNT_RESET_TITLE: 'Nulstil kontoen'
+    ALREADYAUTHENTICATEDBODY: 'Du skal være logget ud for nulstille din konto.'
+    ALREADYAUTHENTICATEDTITLE: 'Allerede logget ind'
+    INVALIDTOKENBODY: 'Token til at nulstille din konto er muligvis udløbet. Kontakt venligst en administrator.'
+    INVALIDTOKENTITLE: 'Ugyldig bruger eller token'
+    RESETSUCCESSMESSAGE: 'Nulstilling gennemført. Log venligst ind med dit nye kodeord.'
+    RESETTIMEDOUT: 'Processen til at nulstille kontoen udløb. Klik venligst på linket i e-mail og prøv igen.'
+  SilverStripe\MFA\Extension\MemberExtension:
+    MFA_PERMISSION_DESCRIPTION: 'Mulighed for at se og nulstille registrerede MFA-metoder for andre medlemmer. Kræver tilladelsen »Adgang til afsnittet ›Sikkerhed‹«.'
+    MFA_PERMISSION_LABEL: 'Se/nulstil MFA-konfiguration for andre brugere'
+    MFA_SETTINGS_FIELD_LABEL: 'Indstillinger for multifaktor-godkendelse (MFA)'
+    db_DefaultRegisteredMethodID: 'Standard-ID for registreret metode'
+    db_HasSkippedMFARegistration: 'Har skippet MFA-registrering'
+    has_many_RegisteredMFAMethods: 'Registrerede MFA-metoder'
+  SilverStripe\MFA\Extension\SiteConfigExtension:
+    MFA_GRACE_DESCRIPTION: 'Opsætning af MFA er valgfrit indtil denne dato'
+    MFA_GRACE_TITLE: 'Opsætning af MFA vil være påkrævet fra (valgfrit)'
+    MFA_LEARN_MORE: 'Lær mere om MFA'
+    MFA_OPTIONAL: 'MFA er valgfrit for alle'
+    MFA_REQUIRED: 'MFA er påkrævet for alle'
+    MULTI_FACTOR_AUTHENTICATION: 'Multifaktorautentificering (MFA)'
+    db_MFAGracePeriodExpires: 'MFA-fristen udløber'
+    db_MFARequired: 'MFA er påkrævet'
+  SilverStripe\MFA\Model\RegisteredMethod:
+    PLURALNAME: 'Registrerede metoder'
+    PLURALS:
+      one: 'En registreret metode'
+      other: '{count} registreret metode/registrerede metoder'
+    SINGULARNAME: 'Registreret metode'
+    db_MethodClassName: 'Navn på metodeklasse'
+    has_one_Member: Bruger
+  SilverStripe\MFA\Report\EnabledMembers:
+    ANY_AT_LEAST_ONE: 'En hvilken som helst (men mindst én)'
+    COLUMN_METHODS_REGISTERED: 'Registrerede metoder'
+    COLUMN_METHOD_DEFAULT: 'Standard metode'
+    COLUMN_SKIPPED_REGISTRATION: 'Annulleret metode'
+    FILTER_MEMBER_DESCRIPTION: 'Søgning efter delvist match på fornavn, efternavn og e-mail'
+    NONE: Ingen
+  SilverStripe\MFA\RequestHandler:
+    CSRF_FAILURE: 'Forespørgslen udløb. Genopfrisk og prøv igen.'
+    METHOD_ALREADY_REGISTERED: 'Metoden er allerede blevet registreret på denne bruger.'
+    METHOD_MISMATCH: 'Metoden matcher ikke den igangværende registrering'
+    METHOD_NOT_PROVIDED: 'Der blev ikke angivet nogen metode til at logge ind med, og brugeren har ingen standardindstilling'
+    METHOD_NOT_REGISTERED: 'Metoden er ikke registreret på brugen'
+    NO_REGISTRATION_IN_PROGRESS: 'Der er ingen registrering i gang'
+  SilverStripe\MFA\RequestHandler\RegistrationHandlerTrait:
+    CSRF_FAILURE: 'Forespørgslen udløb. Genopfrisk og prøv igen.'
+    METHOD_ALREADY_REGISTERED: 'Metoden er allerede blevet registreret på denne bruger.'
+    METHOD_MISMATCH: 'Metoden matcher ikke den igangværende registrering'
+    NO_REGISTRATION_IN_PROGRESS: 'Der er ingen registrering i gang'
+  SilverStripe\MFA\RequestHandler\VerificationHandlerTrait:
+    CSRF_FAILURE: 'Forespørgslen udløb. Genopfrisk og prøv igen.'
+    METHOD_NOT_PROVIDED: 'Der blev ikke angivet nogen metode til at logge ind med, og brugeren har ingen standard'
+    METHOD_NOT_REGISTERED: 'Metoden er ikke registreret på brugen'
+  SilverStripe\MFA\Service\RegisteredMethodManager:
+    MFAADDED: 'En MFA-metode blev tilføjet til din konto'
+    MFAREMOVED: 'En MFA-metode blev fjernet fra din konto'
