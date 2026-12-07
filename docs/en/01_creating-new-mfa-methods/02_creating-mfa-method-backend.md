@@ -30,4 +30,4 @@ class MyMethod implements MethodInterface
 The results of both of these methods are automatically exposed to the MFA application schema when the registration /
 verification UI is loaded, so no extra work is required to incorporate them.
 
-If you need to determine the availability of your method via the frontend, see [Creating a new MFA method: Frontend](creating-mfa-method-frontend.md#method-availability)
+If you need to determine the availability of your method via the frontend, see [Creating a new MFA method: Frontend](01_creating-mfa-method-frontend.md#method-availability)

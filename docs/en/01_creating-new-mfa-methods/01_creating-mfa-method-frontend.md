@@ -223,4 +223,4 @@ back to backend definitions that come from the method's schema during the app mo
 that any Redux reducers you define only contribute information when they need to, since information provided will
 take priority over the backend method definitions if it exists.
 
-If you need to determine the availability of your method via the backend, see [Creating a new MFA method: Backend](mfa-method-backend.md#method-availability)
+If you need to determine the availability of your method via the backend, see [Creating a new MFA method: Backend](02_creating-mfa-method-backend.md#method-availability)
