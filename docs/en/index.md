@@ -31,10 +31,10 @@ automatically.
 After installing the MFA module and having at least one method configured, MFA will automatically be enabled. By default
 it will be optional (users can skip MFA registration). You can make it mandatory via the Settings tab in the admin area.
 
-The MFA flow will only be applied to members with access to the CMS or administration area. See '[Broadening the scope of MFA](docs/en/broadening-the-scope-of-mfa.md)' for more detail.
+The MFA flow will only be applied to members with access to the CMS or administration area. See '[Broadening the scope of MFA](09_broadening-the-scope-of-mfa.md)' for more detail.
 
 You can disable MFA on an environment by setting a `BYPASS_MFA=1` environment variable,
-or via YAML config - see [local development](docs/en/local-development) for details.
+or via YAML config - see [local development](03_local-development.md) for details.
 
 ### Configuring custom methods
 

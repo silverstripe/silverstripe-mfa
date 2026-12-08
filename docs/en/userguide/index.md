@@ -33,7 +33,7 @@ MFA verification. This may involve plugging the device into your computer or
 bringing the key in range of a compatible device supporting wireless
 communications (NFC). To use a security key for MFA within Silverstripe CMS, you must log
 in using a supported browser over HTTPS
-(see [Using security keys](user_manual/using_security_keys) for details).
+(see [Using security keys](01_User_manual/03_Using_security_keys.md) for details).
 
 > [!IMPORTANT]
 > **Recovery codes**
