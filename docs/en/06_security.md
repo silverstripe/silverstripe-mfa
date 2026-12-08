@@ -20,5 +20,5 @@ For more information on this, see [Secure Coding](https://docs.silverstripe.org/
 
 ## Related links
 
-- [MFA encryption providers](encryption.md)
+- [MFA encryption providers](04_encryption.md)
 - [silverstripe/security-extensions documentation](https://github.com/silverstripe/silverstripe-security-extensions)

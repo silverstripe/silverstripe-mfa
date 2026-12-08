@@ -18,8 +18,8 @@ re-enter your password to access them.
    area. If you are prompted for your password, enter it.
 1. Press **Add another MFA method**. If prompted, pick which method to set up.
 1. Follow the relevant guide for setting up the method:
-   - [Authenticator app](using_authenticator_apps)
-   - [Security key](using_security_keys)
+   - [Authenticator app](02_Using_authenticator_apps.md)
+   - [Security key](03_Using_security_keys.md)
 
 ![A screenshot of the MFA settings field on a user's CMS profile, with the 'Add another MFA method' highlighted](../_images/01-05-2-add-method.png)
 
