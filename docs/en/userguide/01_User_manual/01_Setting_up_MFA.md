@@ -25,8 +25,8 @@ The number of available methods will vary depending on what has been installed,
 what has been configured, and what your browser supports. In most cases, one or
 both of the following verification methods will be available:
 
-- Authenticator apps ([Guide](using_authenticator_apps))
-- Security keys ([Guide](using_security_keys))
+- Authenticator apps ([Guide](02_Using_authenticator_apps.md))
+- Security keys ([Guide](03_Using_security_keys.md))
 
 ![A screenshot of the Select Method step in the MFA setup flow](../_images/01-01-2-mfa-select-method.png)
 
