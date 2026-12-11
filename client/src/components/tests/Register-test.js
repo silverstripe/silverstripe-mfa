@@ -1,8 +1,11 @@
 /* global jest, test, describe, it, expect */
 
 import React from 'react';
+import { createStore } from 'redux';
+import { Provider } from 'react-redux';
 import { render, screen, fireEvent, act } from '@testing-library/react';
-import {
+import reducer from 'state/mfaRegister/reducer';
+import ConnectedRegister, {
   Component as Register,
   SCREEN_REGISTER_METHOD,
   SCREEN_CHOOSE_METHOD,
@@ -13,6 +16,7 @@ let lastApiCallArgs;
 let resolveApiCall;
 // eslint-disable-next-line no-unused-vars
 let rejectApiCall;
+let mockRecordedProps = [];
 
 jest.mock('lib/api', () => ({
   __esModule: true,
@@ -34,6 +38,12 @@ jest.mock('lib/Injector', () => ({
           <input data-testid="test-back" onClick={onBack}/>
         </div>
       );
+    }
+    if (component === 'TestRecorder') {
+      return ({ method, onBack, onCompleteRegistration, ...registerProps }) => {
+        mockRecordedProps.push({ method: method.urlSegment, registerProps });
+        return <div data-testid="test-recorder" onClick={() => onCompleteRegistration({})}/>;
+      };
     }
     return null;
   }
@@ -128,6 +138,41 @@ test('Register sets the selected method as the backup method', async () => {
   /* eslint-disable-next-line no-return-await */
   await act(async () => await promise);
   expect(onSelectMethod).toHaveBeenCalledWith({ name: 'Test' });
+});
+
+test('Register does not pass the props of the first method to the backup method', async () => {
+  const method = { ...firstMethod, component: 'TestRecorder' };
+  const backupMethod = { ...secondMethod, component: 'TestRecorder' };
+  // Use a real store, as redux state updates are rendered separately from component state updates
+  const store = createStore(reducer, {
+    screen: SCREEN_REGISTER_METHOD,
+    method,
+    availableMethods: [method],
+  });
+  const { availableMethods, selectedMethod, screen: ignored, onSelectMethod, onRemoveAvailableMethod, ...props } = makeProps({ backupMethod });
+  mockRecordedProps = [];
+  render(
+    <Provider store={store}>
+      <ConnectedRegister {...props} />
+    </Provider>
+  );
+  resolveApiCall({
+    json: () => Promise.resolve({ SecurityID: 'foo', uri: 'first method' })
+  });
+  fireEvent.click(await screen.findByTestId('test-recorder'));
+  // Complete registration of the first method, which selects the backup method
+  await act(async () => resolveApiCall({ status: 201 }));
+  expect(store.getState().method).toEqual(backupMethod);
+  expect(lastApiCallArgs.endpoint).toBe('/fake/bee');
+  // The backup method isn't rendered until its own registration data is available
+  expect(screen.queryByTestId('test-recorder')).toBeNull();
+  await act(async () => resolveApiCall({
+    json: () => Promise.resolve({ SecurityID: 'bar', codes: ['123'] })
+  }));
+  await screen.findByTestId('test-recorder');
+  const backupProps = mockRecordedProps.filter((recorded) => recorded.method === 'bee');
+  expect(backupProps).not.toHaveLength(0);
+  backupProps.forEach(({ registerProps }) => expect(registerProps).toEqual({ codes: ['123'] }));
 });
 
 test('Register clears the selected method and sets to be completed', async () => {

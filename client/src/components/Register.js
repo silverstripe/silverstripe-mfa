@@ -33,6 +33,8 @@ class Register extends Component {
 
     this.state = {
       registerProps: null,
+      // The URL segment of the method that registerProps were fetched for
+      registerPropsFor: null,
       token: null,
     };
 
@@ -92,6 +94,7 @@ class Register extends Component {
       const { SecurityID: token, ...registerProps } = result;
       this.setState({
         registerProps,
+        registerPropsFor: selectedMethod.urlSegment,
         token,
       });
     }));
@@ -232,15 +235,16 @@ class Register extends Component {
    */
   renderMethod() {
     const { selectedMethod, showSubTitle, TitleComponent } = this.props;
-    const { registerProps } = this.state;
+    const { registerProps, registerPropsFor } = this.state;
 
     // Render nothing if there isn't a method chosen
     if (!selectedMethod) {
       return null;
     }
 
-    // Render loading if we don't have props yet...
-    if (!registerProps) {
+    // Render loading if we don't have props for this method yet. React can render the change of
+    // selected method (from redux) before it renders the clearing of the previous method's props
+    if (!registerProps || registerPropsFor !== selectedMethod.urlSegment) {
       return <LoadingIndicator block />;
     }
 
