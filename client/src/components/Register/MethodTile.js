@@ -24,9 +24,9 @@ class MethodTile extends Component {
    * @param {Event} event
    */
   handleClick(event) {
-    const { method: { isAvailable }, onClick } = this.props;
+    const { isAvailable, onClick } = this.props;
 
-    if (isAvailable && onClick) {
+    if (isAvailable() && onClick) {
       onClick(event);
     }
   }
@@ -98,16 +98,17 @@ class MethodTile extends Component {
   }
 
   render() {
-    const { isActive, method } = this.props;
+    const { isActive, isAvailable, method } = this.props;
     const { ss: { i18n } } = window;
+    const available = isAvailable();
 
     const classes = classnames('mfa-method-tile', {
       'mfa-method-tile--active': isActive,
-      'mfa-method-tile--unsupported': !method.isAvailable,
+      'mfa-method-tile--unsupported': !available,
     });
 
     const thumbnailClasses = classnames('mfa-method-tile__thumbnail-container', {
-      'mfa-method-tile__thumbnail-container--unsupported': !method.isAvailable,
+      'mfa-method-tile__thumbnail-container--unsupported': !available,
     });
 
     const leadInLabel = i18n.inject(i18n._t('MFARegister.REGISTER_WITH', 'Register with {method}'), {

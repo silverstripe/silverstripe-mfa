@@ -44,15 +44,53 @@ test('MethodTile click doesn\t do anything when method not available', () => {
   const onClick = jest.fn();
   const { container } = render(
     <MethodTile {...makeProps({
-      method: {
-        ...makeProps().method,
-        isAvailable: false
-      }
+      onClick,
+      isAvailable: () => false,
     })}
     />
   );
   fireEvent.click(container.querySelector('.mfa-method-tile__content'));
   expect(onClick).not.toHaveBeenCalled();
+});
+
+test('MethodTile click does not trigger handler when availability is overridden client side', () => {
+  // e.g. WebAuthn in a browser without the API, where the backend reports the method as available
+  // but a frontend reducer override marks it unavailable
+  const onClick = jest.fn();
+  const { container } = render(
+    <MethodTile {...makeProps({
+      onClick,
+      method: {
+        ...makeProps().method,
+        isAvailable: true,
+        thumbnail: 'thumbnail.svg',
+      },
+      isAvailable: () => false,
+      getUnavailableMessage: () => 'Not supported',
+    })}
+    />
+  );
+  fireEvent.click(container.querySelector('.mfa-method-tile__content'));
+  fireEvent.keyUp(container.querySelector('.mfa-method-tile__content'), { key: 'Enter' });
+  expect(onClick).not.toHaveBeenCalled();
+  expect(container.querySelector('.mfa-method-tile--unsupported')).not.toBeNull();
+  expect(container.querySelector('.mfa-method-tile__thumbnail-container--unsupported')).not.toBeNull();
+  expect(container.querySelector('.mfa-method-tile__unavailable-mask').textContent).toBe('Unsupported: Not supported');
+});
+
+test('MethodTile is not marked unsupported when available', () => {
+  const { container } = render(
+    <MethodTile {...makeProps({
+      method: {
+        ...makeProps().method,
+        isAvailable: false
+      },
+      isAvailable: () => true,
+    })}
+    />
+  );
+  expect(container.querySelector('.mfa-method-tile--unsupported')).toBeNull();
+  expect(container.querySelector('.mfa-method-tile__thumbnail-container--unsupported')).toBeNull();
 });
 
 test('MethodTile renders does not render a mask when is available', () => {
